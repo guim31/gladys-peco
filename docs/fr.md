@@ -1,67 +1,127 @@
-# Template de démonstration
+# PECO Outage Counter
 
-Ceci est la documentation utilisateur de l'intégration. Gladys ré-héberge ce
-fichier et affiche un lien **Documentation** permanent vers lui dans l'écran
-de configuration (dans la langue de l'utilisateur, avec l'anglais en repli) —
-c'est au moment de configurer que l'utilisateur en a le plus besoin. Gardez
-les courtes indications d'accueil dans les blocs `section` du `config_schema`
-du manifest ; mettez ici le pas-à-pas détaillé (captures d'écran, dépannage…).
+Le nombre de clients PECO privés de courant dans Gladys, par comté et pour
+toute la zone desservie (sud-est de la Pennsylvanie), d'après la carte
+publique des pannes de PECO : clients coupés, clients desservis, part coupée,
+pannes en cours et l'alerte que PECO affiche sur sa carte pendant une tempête.
+
+Développée sans compte PECO, la carte étant publique : les retours sont les bienvenus.
+Sans lien avec PECO ni Exelon.
 
 ## Ce que vous obtenez
 
-Six appareils de démonstration apparaissent après l'installation : une
-station météo (vraies données Open-Meteo), un interrupteur, une lampe
-variable, une prise connectée avec mesure de puissance, un détecteur de
-mouvement et une caméra.
+- Un appareil **Pannes PECO (tous les comtés)** : clients privés de courant,
+  clients desservis, part des clients coupés, pannes en cours, et la présence
+  d'une alerte sur la carte des pannes, avec son titre.
+- Un appareil par **comté** suivi (Bucks, Chester, Delaware, Montgomery,
+  Philadelphia, York) : les quatre mêmes chiffres.
+- Deux déclencheurs de scène : clients coupés au-dessus d'un seuil (dans un
+  comté ou pour tout PECO), et nouvelle alerte sur la carte.
+- Un widget de tableau de bord, et un bouton pour tester la carte.
+
+## Prérequis
+
+- Gladys Assistant 5.3.0 ou plus récent.
+- Un accès à Internet de Gladys vers `kubra.io`, l'hébergeur de la carte des
+  pannes de PECO.
+- Ni compte, ni clé.
+
+## Installation
+
+Dans Gladys, ouvrez **Intégrations → Installer depuis GitHub** et saisissez
+`https://github.com/guim31/gladys-peco`.
 
 ## Configuration
 
-1. Ouvrez l'onglet **Configuration** de l'intégration.
-2. Renseignez la **latitude** et la **longitude** que la station météo de
-   démonstration doit observer (Paris par défaut), et choisissez votre unité
-   de température. L'**intervalle de rafraîchissement** règle la fréquence
-   de lecture de la station météo et de la puissance de la prise : toutes
-   les 5 minutes par défaut, toutes les minutes au plus.
-3. Enregistrez : les appareils apparaissent dans l'onglet **Découverte**,
-   prêts à être ajoutés.
+- **Comtés à suivre** : un appareil par comté. Laisser vide pour n'avoir que
+  l'appareil de tout PECO.
+- **Intervalle de rafraîchissement (minutes)** : 15 par défaut, 5 au minimum.
+  La carte elle-même est mise à jour environ toutes les 15 minutes.
+- **Seuil de panne (clients coupés)** : pour le déclencheur ci-dessous. Vide :
+  désactivé.
+- **Langue des noms** : la langue des noms d'appareils et de fonctionnalités
+  (figés une fois l'appareil ajouté) et des messages. Français par défaut.
 
-Le réglage **Préférer la connexion locale** pilote la prise de
-démonstration : elle affiche en badge le canal réellement utilisé (local ou
-cloud), avec un point orange quand elle fonctionne en mode dégradé (local
-refusé, bascule cloud).
+Ouvrez ensuite l'onglet **Découverte** et ajoutez les appareils voulus.
 
-## Actions
+## Appareils
 
-- **Tester le fournisseur météo** — effectue une requête en direct vers
-  Open-Meteo et affiche la température et l'humidité actuelles sous le
-  bouton.
-- **Identifier un appareil** — choisissez un de vos appareils dans la liste
-  et il se signale (la lampe de démonstration « clignote » dans les logs).
+### Pannes PECO (tous les comtés)
+
+- **Clients privés de courant** : clients sans courant en ce moment.
+- **Clients desservis** : clients de PECO.
+- **Part des clients coupés** : en %, deux décimales, calculée à partir des
+  deux nombres (la carte elle-même n'indique que « moins de 5 % »).
+- **Pannes en cours** : le nombre d'incidents.
+- **Alerte sur la carte des pannes** : 1 quand PECO affiche une alerte
+  (tempête, événement majeur), sinon 0.
+- **Alerte de la carte des pannes** : son titre, ou « Aucune alerte sur la
+  carte ».
+
+### Comté
+
+Les quatre mêmes chiffres pour un comté.
 
 ## Scènes
 
-L'intégration ajoute ses propres cartes à l'éditeur de scènes (Gladys 5.1
-ou plus récent), dans la catégorie **Intégrations** :
+### Clients PECO coupés au-dessus du seuil
 
-- **Mouvement détecté** (déclencheur) — lance la scène quand un détecteur
-  de démonstration voit bouger quelque chose. Choisissez éventuellement le
-  détecteur et ce qui a bougé (personne, animal) ; laissés vides, toute
-  détection correspond. Les actions suivantes peuvent lire ce qui a bougé
-  avec `{{triggerEvent.data.target}}`.
-- **Identifier un appareil** (action) — fait se signaler l'appareil choisi.
-  Elle indique si l'appareil a pu se signaler, pour que les actions
-  suivantes puissent en dépendre.
+Se déclenche quand les clients coupés d'un comté, ou de tout PECO, passent
+au-dessus du seuil de la configuration. Tous les comtés sont surveillés, même
+sans leur appareil. Une fois par passage, puis de nouveau seulement après une
+redescente à 80 % du seuil. Le champ **Zones** le limite à certains comtés ou
+à tout PECO. Variables : code de la zone (`BUCKS`… ou `TOTAL`), nom de la
+zone, clients coupés, clients desservis, part coupée, pannes, seuil.
+
+### Alerte sur la carte des pannes PECO
+
+Se déclenche quand PECO publie une alerte sur sa carte des pannes, ou en
+change le texte. Variables : titre et texte (500 caractères au plus), pour
+une notification.
 
 ## Tableau de bord
 
-Ajoutez le widget **État de la démo** à un tableau de bord : il affiche en
-direct la température de la station météo et la puissance de la prise du
-bureau, la connexion utilisée par la prise (en orange si dégradée) et la
-position observée. Son bouton **Identifier la lampe** fait se signaler la
-lampe de démonstration.
+### Widget Pannes PECO
+
+Clients coupés, part coupée et pannes de tout PECO, l'alerte de la carte, une
+courbe des clients coupés sur 24 h (une fois l'appareil « tous les comtés »
+ajouté) et une ligne par comté : clients coupés / desservis et la part.
+L'alerte, la courbe et les comtés se masquent chacun par un réglage.
+
+## Actions
+
+**Tester la carte des pannes PECO** lit la carte tout de suite et affiche les
+chiffres de tout PECO, en vert ; une erreur en rouge si la carte est
+illisible.
+
+## Données et limites
+
+- Les chiffres sont ceux de la carte publique des pannes de PECO, hébergée par
+  Kubra. Ce sont des estimations de PECO, en retard de quelques minutes sur le
+  terrain.
+- L'intégration lit la carte à l'intervalle choisi, seulement si un appareil
+  est ajouté, si le seuil est rempli ou si le widget est affiché. Une lecture,
+  c'est deux ou trois petites requêtes ; le rapport n'est pas retéléchargé tant
+  que la carte n'a pas changé.
+- Des chiffres de plus de 3 heures ne sont pas publiés : le statut de
+  connexion le signale.
+- Votre propre compteur ne peut pas être vérifié : il faudrait votre compte
+  PECO.
+- Les autres compagnies d'Exelon (ComEd, BGE, Pepco, Delmarva, Atlantic City
+  Electric) ne sont pas encore prises en charge.
 
 ## Dépannage
 
-L'intégration journalise tout ce qu'elle fait : consultez les logs de
-l'intégration depuis l'interface Gladys (ou `docker logs` sur l'hôte) avec
-`LOG_LEVEL=debug` pour le détail complet.
+- **Le statut indique que la carte est illisible** : Kubra ou votre accès à
+  Internet est en panne ; l'intégration réessaie à l'intervalle suivant. Le
+  bouton **Tester** affiche l'erreur.
+- **Un comté n'a pas de valeur** : la carte ne l'a pas cité dans son dernier
+  rapport.
+- **Le widget n'a pas de courbe** : ajoutez l'appareil « tous les comtés ».
+- Journaux : `LOG_LEVEL=debug` montre chaque lecture.
+
+## Crédits
+
+Les identifiants de la carte viennent de la bibliothèque Python `peco` de
+IceBotYT (MIT), utilisée par l'intégration PECO de Home Assistant (Apache
+2.0). Le nom et le logo PECO appartiennent à PECO, une société d'Exelon.

@@ -32,15 +32,18 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
-src/scenes.js                     scene action handlers (manifest `scene_actions`)
-src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/app.js                        the integration: timer, reads, states, triggers, widget, action
+src/kubra.js                      the PECO outage map (Kubra Storm Center): currentState, report, alert
+src/devices.js                    device blueprints (whole of PECO, one per county) and their states
+src/triggers.js                   outage_above (hysteresis) and map_alert
+src/widgets.js                    the "outages" dashboard widget
+src/counties.js                   the counties of the PECO report
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
-gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
+src/i18n.js                       every text, in en/fr/de/es
+src/http.js, store.js, issues.js  HTTP helper, /data persistence, quiet repeated failures
+gladys-assistant-integration.json manifest: name, config_schema, actions, triggers, widget
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys
+test/                             node --test, against the SDK's fake Gladys and recorded map answers
 .github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
 ```
 
@@ -259,3 +262,18 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## PECO (Kubra Storm Center)
+
+- Trois fichiers publics, sans clé : `currentState` (id de l'intervalle `data/<uuid>`, `updatedAt` en
+  ms, `controlCenter.alertDeploymentId`), le rapport `https://kubra.io/<intervalle>/public/reports/<id>_report.json`
+  (`file_data.areas[]` par comté, `file_data.totals`), et l'alerte déployée. Ids repris de la bibliothèque `peco`
+  (IceBotYT, MIT) utilisée par Home Assistant, vérifiés sur la carte le 03/12/2026.
+- Le rapport d'un intervalle ne change jamais : on ne le relit que si l'id d'intervalle change.
+- **Pourcentages masqués** : `percent_cust_a` vaut 4.99999 avec `mask: 5` (« < 5 % » sur la carte) même pour
+  16 clients sur 230 991 ; HA l'arrondit et affiche 5 %. Ici la part est calculée à partir de `cust_a`/`cust_s`.
+  `cust_a` peut aussi porter un `mask` (« < 5 » clients) : on garde `val`, le vrai nombre.
+- Un id d'alerte inconnu répond 401, pas 404.
+- Pepco, Delmarva et ACE ont leur propre instance Kubra (ids dans le JS de `outagemap.<compagnie>.com`), mais
+  `currentState` répond 401 depuis `kubra.io` avec ces ids ; ComEd et BGE passent par des pages protégées.
+  Non pris en charge pour l'instant.

@@ -1,0 +1,15 @@
+{
+  "_embedded": {
+    "deployedAlertResourceList": [
+      {
+        "id": "0b7d3f1e-5c2a-4c8e-9a51-2f6d8e4b1c90",
+        "data": [
+          {
+            "bannerTitle": "Severe weather in the PECO region",
+            "content": "<p>Thunderstorms have caused outages across our service area.<br />Crews are working to restore power as quickly and safely as possible.</p><p>Stay away from downed wires.</p>"
+          }
+        ]
+      }
+    ]
+  }
+}
