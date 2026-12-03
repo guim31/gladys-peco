@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-03
+
 ### Added
 
 - PECO Outage Counter: the customers without power at PECO (southeastern Pennsylvania), from the
@@ -21,3 +23,6 @@ the notes of the version's GitHub Release.
   alert on the outage map.
 - A "PECO outages" dashboard widget and a "Test the PECO outage map" action.
 - English, French, German and Spanish.
+
+[Unreleased]: https://github.com/guim31/gladys-peco/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-peco/releases/tag/v1.0.0
