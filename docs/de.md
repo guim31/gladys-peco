@@ -97,8 +97,8 @@ ganz PECO, in Grün; einen Fehler in Rot, wenn die Karte nicht lesbar ist.
 
 - Die Zahlen sind die der öffentlichen PECO-Störungskarte, gehostet von
   Kubra. Es sind Schätzungen von PECO, einige Minuten hinter der Realität.
-- Die Integration liest die Karte im gewählten Intervall, nur wenn ein Gerät
-  hinzugefügt, die Schwelle gesetzt oder das Widget angezeigt ist. Eine
+- Die Integration liest die Karte im gewählten Intervall, auch ohne Gerät
+  (der Warnungs-Auslöser braucht keines). Eine
   Abfrage sind zwei oder drei kleine Anfragen; der Bericht wird nicht erneut
   geladen, solange sich die Karte nicht geändert hat.
 - Zahlen, die älter als 3 Stunden sind, werden nicht veröffentlicht: der

@@ -93,8 +93,8 @@ whole of PECO, in green; an error in red when the map cannot be read.
 
 - The figures are those of the public PECO outage map, hosted by Kubra. They
   are estimates by PECO, and lag behind the field by some minutes.
-- The integration reads the map at the interval chosen, only when a device is
-  added, the threshold is set or the widget is shown. A read is two or three
+- The integration reads the map at the interval chosen, even without any
+  device (the alert trigger needs none). A read is two or three
   small requests; the report is not downloaded again while the map has not
   changed.
 - Figures older than 3 hours are not published: the connection status says

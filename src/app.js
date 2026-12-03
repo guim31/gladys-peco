@@ -5,8 +5,8 @@
 // Refresh: the devices are published without core polling (the period is 5 to
 // 120 minutes, outside the core's list, and Gladys#3198). The container ticks
 // every minute on its own timer; a tick reads the map when the configured
-// period has passed, and only when a device is added, the outage trigger has
-// a threshold, or a dashboard showed the widget in the last hour. A read:
+// period has passed, always: a scene may wait for the map alert without any
+// device, and a read is two or three small requests. A read:
 //   - fetches currentState (a few hundred bytes); when its data interval is the
 //     one already read, the report is not fetched again;
 //   - fetches the alert of the map when one is deployed;
@@ -97,11 +97,6 @@ export function registerHandlers(
   const isTotalCreated = () => isCreated(totalIds(gladys).device);
   const isCountyCreated = (county) => isCreated(countyIds(gladys, county).device);
   const widgetWanted = () => now() - widgetShownAt < WIDGET_INTEREST_MS;
-  const wanted = () =>
-    isTotalCreated() ||
-    config.counties.some(isCountyCreated) ||
-    config.outage_threshold !== null ||
-    widgetWanted();
   const periodMs = () => config.refresh_minutes * 60 * 1000;
 
   // --- Reading the map ----------------------------------------------------------
@@ -266,7 +261,7 @@ export function registerHandlers(
         return;
       }
       let read = false;
-      if (force || (wanted() && now() - attemptAt >= periodMs())) {
+      if (force || now() - attemptAt >= periodMs()) {
         await refresh();
         read = true;
       }

@@ -227,7 +227,7 @@
         "de": "Liest die Karte sofort und zeigt die Kunden ohne Strom für ganz PECO.",
         "es": "Lee el mapa ahora y muestra los clientes sin luz de todo PECO."
       },
-      "timeout_seconds": 60
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [

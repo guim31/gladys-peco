@@ -143,8 +143,9 @@ export function totalStates(gladys, report, alert, language) {
       {
         device_feature_external_id: ids.feature('alert_title'),
         // Never empty: the core ignores an empty text.
-        text:
-          alert.active && alert.title ? alert.title : (TEXT.noAlert[language] ?? TEXT.noAlert.en),
+        text: alert.active
+          ? alert.title || alert.text.slice(0, 200)
+          : (TEXT.noAlert[language] ?? TEXT.noAlert.en),
       },
     );
   }

@@ -45,8 +45,8 @@ the map page:
    (`n_out`) per county and in total. It is fetched only when the interval changed;
 3. the deployed alert, only when the map shows one.
 
-The container reads the map on its own timer, every 15 minutes by default (5 to 120), and only
-when a device is added, the trigger threshold is set or the widget was shown in the last hour. It
+The container reads the map on its own timer, every 15 minutes by default (5 to 120), even
+without any device (a scene may wait for the map alert alone). It
 publishes only the values that changed, each value again at least every 6 hours, and nothing from
 figures older than 3 hours. Under `/data` it keeps one small file: the trigger crossings and the
 last alert seen.

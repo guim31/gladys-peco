@@ -99,8 +99,8 @@ illisible.
 - Les chiffres sont ceux de la carte publique des pannes de PECO, hébergée par
   Kubra. Ce sont des estimations de PECO, en retard de quelques minutes sur le
   terrain.
-- L'intégration lit la carte à l'intervalle choisi, seulement si un appareil
-  est ajouté, si le seuil est rempli ou si le widget est affiché. Une lecture,
+- L'intégration lit la carte à l'intervalle choisi, même sans appareil
+  (le déclencheur d'alerte n'en demande pas). Une lecture,
   c'est deux ou trois petites requêtes ; le rapport n'est pas retéléchargé tant
   que la carte n'a pas changé.
 - Des chiffres de plus de 3 heures ne sont pas publiés : le statut de

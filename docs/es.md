@@ -96,8 +96,8 @@ de todo PECO, en verde; un error en rojo si el mapa no se puede leer.
 
 - Las cifras son las del mapa público de cortes de PECO, alojado por Kubra.
   Son estimaciones de PECO, con unos minutos de retraso respecto al terreno.
-- La integración lee el mapa al intervalo elegido, solo si hay un dispositivo
-  añadido, un umbral o el widget visible. Una lectura son dos o tres
+- La integración lee el mapa al intervalo elegido, incluso sin dispositivo
+  (el disparador de alerta no lo necesita). Una lectura son dos o tres
   peticiones pequeñas; el informe no se vuelve a descargar mientras el mapa
   no cambie.
 - Las cifras de más de 3 horas no se publican: el estado de conexión lo

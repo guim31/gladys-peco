@@ -202,13 +202,34 @@ test('the core poll is only a fallback of the timer', async (t) => {
   assert.equal(world.kubra.count('state'), reads + 1);
 });
 
-test('nothing added, no threshold, no widget: the map is not read after the start', async (t) => {
-  const world = await createWorld();
+test('nothing added: the map is still read, and the alert trigger fires', async (t) => {
+  const world = await createWorld({ config: { language: 'fr' } });
   t.after(() => world.app.stop());
   const reads = world.kubra.count('state');
-  world.clock.advance(60 * MINUTE);
+  serve(world, {}, { alertId: ALERT_ID });
+  world.clock.advance(15 * MINUTE);
   await world.app.tick();
-  assert.equal(world.kubra.count('state'), reads);
+  assert.equal(world.kubra.count('state'), reads + 1);
+  assert.deepEqual(
+    world.fake.sceneEvents.map((e) => e.key),
+    ['map_alert'],
+  );
+  assert.equal(world.fake.states.length, 0, 'no device: no state');
+});
+
+test('an alert without title: its text stands for the title', async (t) => {
+  const world = await createWorld();
+  t.after(() => world.app.stop());
+  await createAll(world);
+  const alert = structuredClone(world.kubra.alert);
+  alert._embedded.deployedAlertResourceList[0].data[0].bannerTitle = '';
+  world.kubra.alert = alert;
+  serve(world, {}, { alertId: ALERT_ID });
+  world.clock.advance(15 * MINUTE);
+  await world.app.tick();
+  const total = totalId(world.gladys);
+  assert.equal(world.fake.lastState(total.feature('alert')), 1);
+  assert.match(world.fake.lastState(total.feature('alert_title')), /^Thunderstorms have caused/);
 });
 
 test('outage trigger: once per crossing, re-armed at 80 %, every county and the total', async (t) => {
