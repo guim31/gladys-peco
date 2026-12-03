@@ -1,177 +1,504 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "PECO Outage Counter",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Customers without power at PECO (Pennsylvania), by county and in total, from the public outage map.",
+    "fr": "Clients privés de courant chez PECO (Pennsylvanie), par comté et au total, via la carte publique.",
+    "de": "Kunden ohne Strom bei PECO (Pennsylvania), pro County und gesamt, aus der öffentlichen Ausfallkarte.",
+    "es": "Clientes sin luz de PECO (Pensilvania), por condado y en total, desde el mapa público de cortes."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
-  "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "docker_image": "ghcr.io/guim31/gladys-peco:1.0.0",
+  "gladys_version": ">=5.3.0",
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-peco/main/cover.png",
+  "categories": ["energy"],
+  "countries": ["US"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "The PECO outage map",
+        "fr": "La carte des pannes PECO",
+        "de": "Die PECO-Störungskarte",
+        "es": "El mapa de cortes de PECO"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Public figures of the PECO outage map (southeastern Pennsylvania), no account needed. A device for the whole of PECO, and one per county you follow. Not affiliated with PECO or Exelon.",
+        "fr": "Chiffres publics de la carte des pannes de PECO (sud-est de la Pennsylvanie), sans compte. Un appareil pour tout PECO, et un par comté suivi. Sans lien avec PECO ni Exelon.",
+        "de": "Öffentliche Zahlen der PECO-Störungskarte (Südost-Pennsylvania), ohne Konto. Ein Gerät für ganz PECO und eines pro verfolgtem County. Nicht mit PECO oder Exelon verbunden.",
+        "es": "Cifras públicas del mapa de cortes de PECO (sureste de Pensilvania), sin cuenta. Un dispositivo para todo PECO y uno por condado seguido. Sin relación con PECO ni Exelon."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.peco.com/outages/check-outage-status/outage-map",
+          "label": {
+            "en": "PECO outage map",
+            "fr": "Carte des pannes PECO",
+            "de": "PECO-Störungskarte",
+            "es": "Mapa de cortes de PECO"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "counties",
+      "type": "multi_select",
+      "label": {
+        "en": "Counties to follow",
+        "fr": "Comtés à suivre",
+        "de": "Verfolgte Countys",
+        "es": "Condados a seguir"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "One device per county: customers out, customers served, share out, outages in progress.",
+        "fr": "Un appareil par comté : clients coupés, clients desservis, part coupée, pannes en cours.",
+        "de": "Ein Gerät pro County: Kunden ohne Strom, versorgte Kunden, Anteil, laufende Ausfälle.",
+        "es": "Un dispositivo por condado: clientes sin luz, clientes atendidos, proporción, cortes en curso."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "BUCKS",
+          "label": {
+            "en": "Bucks",
+            "fr": "Bucks",
+            "de": "Bucks",
+            "es": "Bucks"
+          }
+        },
+        {
+          "value": "CHESTER",
+          "label": {
+            "en": "Chester",
+            "fr": "Chester",
+            "de": "Chester",
+            "es": "Chester"
+          }
+        },
+        {
+          "value": "DELAWARE",
+          "label": {
+            "en": "Delaware",
+            "fr": "Delaware",
+            "de": "Delaware",
+            "es": "Delaware"
+          }
+        },
+        {
+          "value": "MONTGOMERY",
+          "label": {
+            "en": "Montgomery",
+            "fr": "Montgomery",
+            "de": "Montgomery",
+            "es": "Montgomery"
+          }
+        },
+        {
+          "value": "PHILADELPHIA",
+          "label": {
+            "en": "Philadelphia",
+            "fr": "Philadelphia",
+            "de": "Philadelphia",
+            "es": "Philadelphia"
+          }
+        },
+        {
+          "value": "YORK",
+          "label": {
+            "en": "York",
+            "fr": "York",
+            "de": "York",
+            "es": "York"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
+      "key": "refresh_minutes",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (minutes)",
+        "fr": "Intervalle de rafraîchissement (minutes)",
+        "de": "Aktualisierungsintervall (Minuten)",
+        "es": "Intervalo de actualización (minutos)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "The map is updated about every 15 minutes. 5 minutes at the least.",
+        "fr": "La carte est mise à jour environ toutes les 15 minutes. 5 minutes au minimum.",
+        "de": "Die Karte wird etwa alle 15 Minuten aktualisiert. Mindestens 5 Minuten.",
+        "es": "El mapa se actualiza cada 15 minutos aproximadamente. 5 minutos como mínimo."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": 15,
+      "min": 5,
+      "max": 120
+    },
+    {
+      "key": "outage_threshold",
+      "type": "number",
+      "label": {
+        "en": "Outage threshold (customers out)",
+        "fr": "Seuil de panne (clients coupés)",
+        "de": "Ausfallschwelle (Kunden ohne Strom)",
+        "es": "Umbral de corte (clientes sin luz)"
+      },
+      "description": {
+        "en": "For the \"Customers out above the threshold\" trigger, in a county or for the whole of PECO. Empty: off.",
+        "fr": "Pour le déclencheur « Clients coupés au-dessus du seuil », dans un comté ou pour tout PECO. Vide : désactivé.",
+        "de": "Für den Auslöser „Kunden ohne Strom über der Schwelle“, in einem County oder für ganz PECO. Leer: aus.",
+        "es": "Para el disparador «Clientes sin luz por encima del umbral», en un condado o para todo PECO. Vacío: desactivado."
+      },
+      "required": false,
+      "min": 1,
+      "max": 2000000
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "label": {
+        "en": "Language of the names",
+        "fr": "Langue des noms",
+        "de": "Sprache der Namen",
+        "es": "Idioma de los nombres"
+      },
+      "description": {
+        "en": "Names of the devices and features (frozen when a device is added) and the messages.",
+        "fr": "Noms des appareils et fonctionnalités (figés à l'ajout d'un appareil) et messages.",
+        "de": "Namen der Geräte und Funktionen (beim Hinzufügen festgelegt) und Meldungen.",
+        "es": "Nombres de los dispositivos y funciones (fijados al añadirlos) y mensajes."
+      },
+      "required": false,
+      "default": "fr",
+      "options": [
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "English",
+            "de": "English",
+            "es": "English"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "Français",
+            "fr": "Français",
+            "de": "Français",
+            "es": "Français"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "Deutsch",
+            "fr": "Deutsch",
+            "de": "Deutsch",
+            "es": "Deutsch"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Español",
+            "fr": "Español",
+            "de": "Español",
+            "es": "Español"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the PECO outage map",
+        "fr": "Tester la carte des pannes PECO",
+        "de": "PECO-Störungskarte testen",
+        "es": "Probar el mapa de cortes de PECO"
+      },
+      "description": {
+        "en": "Reads the map now and shows the customers out for the whole of PECO.",
+        "fr": "Lit la carte tout de suite et affiche les clients coupés pour tout PECO.",
+        "de": "Liest die Karte sofort und zeigt die Kunden ohne Strom für ganz PECO.",
+        "es": "Lee el mapa ahora y muestra los clientes sin luz de todo PECO."
+      },
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "outage_above",
+      "label": {
+        "en": "PECO customers out above the threshold",
+        "fr": "Clients PECO coupés au-dessus du seuil",
+        "de": "PECO-Kunden ohne Strom über der Schwelle",
+        "es": "Clientes de PECO sin luz por encima del umbral"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The customers out of a county, or of the whole of PECO, rise above the threshold of the configuration. Once per crossing.",
+        "fr": "Les clients coupés d'un comté, ou de tout PECO, passent au-dessus du seuil de la configuration. Une fois par passage.",
+        "de": "Die Kunden ohne Strom eines Countys oder von ganz PECO steigen über die Schwelle der Konfiguration. Einmal pro Überschreitung.",
+        "es": "Los clientes sin luz de un condado, o de todo PECO, superan el umbral de la configuración. Una vez por cruce."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "area",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Areas",
+            "fr": "Zones",
+            "de": "Gebiete",
+            "es": "Zonas"
+          },
+          "description": {
+            "en": "Leave empty for any county and the whole of PECO.",
+            "fr": "Laisser vide pour tout comté et l'ensemble de PECO.",
+            "de": "Leer lassen für jedes County und ganz PECO.",
+            "es": "Déjelo vacío para cualquier condado y todo PECO."
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "BUCKS",
+              "label": {
+                "en": "Bucks",
+                "fr": "Bucks",
+                "de": "Bucks",
+                "es": "Bucks"
+              }
+            },
+            {
+              "value": "CHESTER",
+              "label": {
+                "en": "Chester",
+                "fr": "Chester",
+                "de": "Chester",
+                "es": "Chester"
+              }
+            },
+            {
+              "value": "DELAWARE",
+              "label": {
+                "en": "Delaware",
+                "fr": "Delaware",
+                "de": "Delaware",
+                "es": "Delaware"
+              }
+            },
+            {
+              "value": "MONTGOMERY",
+              "label": {
+                "en": "Montgomery",
+                "fr": "Montgomery",
+                "de": "Montgomery",
+                "es": "Montgomery"
+              }
+            },
+            {
+              "value": "PHILADELPHIA",
+              "label": {
+                "en": "Philadelphia",
+                "fr": "Philadelphia",
+                "de": "Philadelphia",
+                "es": "Philadelphia"
+              }
+            },
+            {
+              "value": "YORK",
+              "label": {
+                "en": "York",
+                "fr": "York",
+                "de": "York",
+                "es": "York"
+              }
+            },
+            {
+              "value": "TOTAL",
+              "label": {
+                "en": "Whole of PECO",
+                "fr": "Tout PECO",
+                "de": "Ganz PECO",
+                "es": "Todo PECO"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "area",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Area (county code or TOTAL)",
+            "fr": "Zone (code du comté ou TOTAL)",
+            "de": "Gebiet (County-Code oder TOTAL)",
+            "es": "Zona (código del condado o TOTAL)"
+          }
+        },
+        {
+          "key": "area_name",
+          "type": "string",
+          "label": {
+            "en": "Area name",
+            "fr": "Nom de la zone",
+            "de": "Name des Gebiets",
+            "es": "Nombre de la zona"
+          }
+        },
+        {
+          "key": "customers_out",
+          "type": "number",
+          "label": {
+            "en": "Customers out",
+            "fr": "Clients coupés",
+            "de": "Kunden ohne Strom",
+            "es": "Clientes sin luz"
+          }
+        },
+        {
+          "key": "customers_served",
+          "type": "number",
+          "label": {
+            "en": "Customers served",
+            "fr": "Clients desservis",
+            "de": "Versorgte Kunden",
+            "es": "Clientes atendidos"
+          }
+        },
+        {
+          "key": "percent_out",
+          "type": "number",
+          "label": {
+            "en": "Share of customers out (%)",
+            "fr": "Part des clients coupés (%)",
+            "de": "Anteil ohne Strom (%)",
+            "es": "Proporción sin luz (%)"
+          }
+        },
+        {
+          "key": "outage_count",
+          "type": "number",
+          "label": {
+            "en": "Outages in progress",
+            "fr": "Pannes en cours",
+            "de": "Laufende Ausfälle",
+            "es": "Cortes en curso"
+          }
+        },
+        {
+          "key": "threshold",
+          "type": "number",
+          "label": {
+            "en": "Threshold",
+            "fr": "Seuil",
+            "de": "Schwelle",
+            "es": "Umbral"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "map_alert",
+      "label": {
+        "en": "Alert on the PECO outage map",
+        "fr": "Alerte sur la carte des pannes PECO",
+        "de": "Warnung auf der PECO-Störungskarte",
+        "es": "Alerta en el mapa de cortes de PECO"
       },
-      "timeout_seconds": 15,
-      "fields": [
+      "description": {
+        "en": "PECO posts an alert on its outage map (storm, major event), or changes its text.",
+        "fr": "PECO publie une alerte sur sa carte des pannes (tempête, événement majeur), ou en change le texte.",
+        "de": "PECO veröffentlicht eine Warnung auf seiner Störungskarte (Sturm, Großereignis) oder ändert ihren Text.",
+        "es": "PECO publica una alerta en su mapa de cortes (tormenta, evento mayor) o cambia su texto."
+      },
+      "variables": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
+          "key": "title",
+          "type": "string",
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "text",
+          "type": "string",
+          "label": {
+            "en": "Text",
+            "fr": "Texte",
+            "de": "Text",
+            "es": "Texto"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "outages",
+      "label": {
+        "en": "PECO outages",
+        "fr": "Pannes PECO",
+        "de": "PECO-Ausfälle",
+        "es": "Cortes de PECO"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Customers out, share, outages, the map alert, a 24-hour chart and every county.",
+        "fr": "Clients coupés, part, pannes, alerte de la carte, courbe sur 24 h et chaque comté.",
+        "de": "Kunden ohne Strom, Anteil, Ausfälle, Kartenwarnung, 24-h-Kurve und jedes County.",
+        "es": "Clientes sin luz, proporción, cortes, alerta del mapa, curva de 24 h y cada condado."
+      },
+      "icon": "zap-off",
+      "settings": [
+        {
+          "key": "show_alert",
+          "type": "boolean",
+          "label": {
+            "en": "Show the map alert",
+            "fr": "Afficher l'alerte de la carte",
+            "de": "Kartenwarnung anzeigen",
+            "es": "Mostrar la alerta del mapa"
+          },
+          "required": false,
+          "default": true
+        },
+        {
+          "key": "show_chart",
+          "type": "boolean",
+          "label": {
+            "en": "Show the 24-hour chart",
+            "fr": "Afficher la courbe sur 24 h",
+            "de": "24-h-Kurve anzeigen",
+            "es": "Mostrar la curva de 24 h"
+          },
+          "description": {
+            "en": "Once the \"all counties\" device is added.",
+            "fr": "Une fois l'appareil « tous les comtés » ajouté.",
+            "de": "Sobald das Gerät „alle Countys“ hinzugefügt ist.",
+            "es": "Una vez añadido el dispositivo «todos los condados»."
+          },
+          "required": false,
+          "default": true
+        },
+        {
+          "key": "show_counties",
+          "type": "boolean",
+          "label": {
+            "en": "Show every county",
+            "fr": "Afficher chaque comté",
+            "de": "Jedes County anzeigen",
+            "es": "Mostrar cada condado"
+          },
+          "required": false,
+          "default": true
+        }
+      ]
     }
   ]
 }

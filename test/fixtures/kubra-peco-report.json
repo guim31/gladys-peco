@@ -1,0 +1,382 @@
+{
+  "version": "V2",
+  "file_title": "report_muni.json",
+  "file_data": {
+    "areas": [
+      {
+        "key": "county",
+        "name": "BUCKS",
+        "cust_a": {
+          "val": 16
+        },
+        "cust_s": 230991,
+        "percent_cust_a": {
+          "val": 4.99999,
+          "mask": 5.0
+        },
+        "etr": "ETR-EXP",
+        "etr_confidence": null,
+        "gotoMap": {
+          "bbox": [-75.410402, 40.0489054495, -74.7215203885, 40.475253]
+        },
+        "areas": [
+          {
+            "key": "muni",
+            "name": "WRIGHTSTOWN",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 1523,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.040852, 40.240523, -74.955043, 40.301949]
+            },
+            "areaId": "PECO|BUCKS|WRIGHTSTOWN|muni",
+            "n_out": 0,
+            "county": "BUCKS"
+          },
+          {
+            "key": "muni",
+            "name": "NEW BRITAIN BOROUGH",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 1334,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.200846, 40.288141, -75.154429, 40.307039]
+            },
+            "areaId": "PECO|BUCKS|NEW BRITAIN BOROUGH|muni",
+            "n_out": 0,
+            "county": "BUCKS"
+          }
+        ],
+        "areaId": "PECO|BUCKS|county",
+        "n_out": 7,
+        "county": "BUCKS"
+      },
+      {
+        "key": "county",
+        "name": "YORK",
+        "cust_a": {
+          "val": 4,
+          "mask": 5
+        },
+        "cust_s": 4115,
+        "percent_cust_a": {
+          "val": 4.99999,
+          "mask": 5.0
+        },
+        "etr": "ETR-EXP",
+        "etr_confidence": null,
+        "gotoMap": {
+          "bbox": [-76.4853283587, 39.7205739851, -76.238805, 39.90774]
+        },
+        "areas": [
+          {
+            "key": "muni",
+            "name": "LOWER CHANCEFORD",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 1380,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-76.483519, 39.755332, -76.296998, 39.8974925784]
+            },
+            "areaId": "PECO|YORK|LOWER CHANCEFORD|muni",
+            "n_out": 0,
+            "county": "YORK"
+          },
+          {
+            "key": "muni",
+            "name": "PEACH BOTTOM",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 2293,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-76.412432, 39.7205739851, -76.238805, 39.791178]
+            },
+            "areaId": "PECO|YORK|PEACH BOTTOM|muni",
+            "n_out": 0,
+            "county": "YORK"
+          }
+        ],
+        "areaId": "PECO|YORK|county",
+        "n_out": 1,
+        "county": "YORK"
+      },
+      {
+        "key": "county",
+        "name": "DELAWARE",
+        "cust_a": {
+          "val": 5
+        },
+        "cust_s": 239838,
+        "percent_cust_a": {
+          "val": 4.99999,
+          "mask": 5.0
+        },
+        "etr": "ETR-EXP",
+        "etr_confidence": null,
+        "gotoMap": {
+          "bbox": [-75.60154, 39.801919, -75.211463, 40.066196]
+        },
+        "areas": [
+          {
+            "key": "muni",
+            "name": "RADNOR",
+            "cust_a": {
+              "val": 4,
+              "mask": 5
+            },
+            "cust_s": 11369,
+            "percent_cust_a": {
+              "val": 4.99999,
+              "mask": 5.0
+            },
+            "etr": "ETR-EXP",
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.414991, 39.990181, -75.320699, 40.066196]
+            },
+            "areaId": "PECO|DELAWARE|RADNOR|muni",
+            "n_out": 3,
+            "county": "DELAWARE"
+          },
+          {
+            "key": "muni",
+            "name": "TINICUM",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 2263,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.3165287112, 39.8487910401, -75.211463, 39.882167]
+            },
+            "areaId": "PECO|DELAWARE|TINICUM|muni",
+            "n_out": 0,
+            "county": "DELAWARE"
+          }
+        ],
+        "areaId": "PECO|DELAWARE|county",
+        "n_out": 5,
+        "county": "DELAWARE"
+      },
+      {
+        "key": "county",
+        "name": "PHILADELPHIA",
+        "cust_a": {
+          "val": 15
+        },
+        "cust_s": 696427,
+        "percent_cust_a": {
+          "val": 4.99999,
+          "mask": 5.0
+        },
+        "etr": "ETR-EXP",
+        "etr_confidence": null,
+        "gotoMap": {
+          "bbox": [-75.280266, 39.867004, -74.955763, 40.137992]
+        },
+        "areas": [
+          {
+            "key": "muni",
+            "name": "19135",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 14354,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.074944, 40.00546, -75.024244, 40.036859]
+            },
+            "areaId": "PECO|PHILADELPHIA|19135|muni",
+            "n_out": 0,
+            "county": "PHILADELPHIA"
+          },
+          {
+            "key": "muni",
+            "name": "19138",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 13212,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.176758, 40.039493, -75.146683, 40.071732]
+            },
+            "areaId": "PECO|PHILADELPHIA|19138|muni",
+            "n_out": 0,
+            "county": "PHILADELPHIA"
+          }
+        ],
+        "areaId": "PECO|PHILADELPHIA|county",
+        "n_out": 6,
+        "county": "PHILADELPHIA"
+      },
+      {
+        "key": "county",
+        "name": "MONTGOMERY",
+        "cust_a": {
+          "val": 11
+        },
+        "cust_s": 311049,
+        "percent_cust_a": {
+          "val": 4.99999,
+          "mask": 5.0
+        },
+        "etr": "ETR-EXP",
+        "etr_confidence": null,
+        "gotoMap": {
+          "bbox": [-75.696782, 39.976959, -75.015066, 40.446995]
+        },
+        "areas": [
+          {
+            "key": "muni",
+            "name": "LANSDALE",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 222,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.303445, 40.223004, -75.254324, 40.261329]
+            },
+            "areaId": "PECO|MONTGOMERY|LANSDALE|muni",
+            "n_out": 0,
+            "county": "MONTGOMERY"
+          },
+          {
+            "key": "muni",
+            "name": "UPPER GWYNEDD",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 7006,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.330051, 40.185719, -75.245484, 40.242296]
+            },
+            "areaId": "PECO|MONTGOMERY|UPPER GWYNEDD|muni",
+            "n_out": 0,
+            "county": "MONTGOMERY"
+          }
+        ],
+        "areaId": "PECO|MONTGOMERY|county",
+        "n_out": 5,
+        "county": "MONTGOMERY"
+      },
+      {
+        "key": "county",
+        "name": "CHESTER",
+        "cust_a": {
+          "val": 5
+        },
+        "cust_s": 221927,
+        "percent_cust_a": {
+          "val": 4.99999,
+          "mask": 5.0
+        },
+        "etr": "ETR-EXP",
+        "etr_confidence": null,
+        "gotoMap": {
+          "bbox": [-76.136672, 39.7146710578, -75.361042, 40.245125]
+        },
+        "areas": [
+          {
+            "key": "muni",
+            "name": "WEST BRADFORD",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 5228,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.775765, 39.920517, -75.655123, 39.997259]
+            },
+            "areaId": "PECO|CHESTER|WEST BRADFORD|muni",
+            "n_out": 0,
+            "county": "CHESTER"
+          },
+          {
+            "key": "muni",
+            "name": "MALVERN",
+            "cust_a": {
+              "val": 0
+            },
+            "cust_s": 1761,
+            "percent_cust_a": {
+              "val": 0.0
+            },
+            "etr": null,
+            "etr_confidence": null,
+            "gotoMap": {
+              "bbox": [-75.530586, 40.022695, -75.500496, 40.042813]
+            },
+            "areaId": "PECO|CHESTER|MALVERN|muni",
+            "n_out": 0,
+            "county": "CHESTER"
+          }
+        ],
+        "areaId": "PECO|CHESTER|county",
+        "n_out": 2,
+        "county": "CHESTER"
+      }
+    ],
+    "totals": {
+      "percent_cust_a": {
+        "val": 4.99999,
+        "mask": 5.0
+      },
+      "cust_a": {
+        "val": 53
+      },
+      "cust_s": 1704347,
+      "n_out": 26
+    }
+  }
+}

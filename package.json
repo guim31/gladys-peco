@@ -1,8 +1,8 @@
 {
-  "name": "gladys-integration-template-js",
+  "name": "gladys-peco",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Gladys Assistant integration: customers without power at PECO (Pennsylvania), by county and in total, from the public outage map.",
   "type": "module",
   "main": "index.js",
   "scripts": {

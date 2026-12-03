@@ -1,0 +1,29 @@
+{
+  "version": "V1",
+  "tileFormat": "QUADKEY_JSON",
+  "controlCenter": {
+    "alertDeploymentId": null,
+    "settingsDeploymentId": "c0d40e9b-ae54-45fd-a106-885b05636e10",
+    "areaManager": {
+      "areaManagerConfigurationDeploymentId": null,
+      "disableOutagesCustomersAffectedOverride": false,
+      "disableOutagesEtrOverride": false,
+      "customersAffectedOverride": false,
+      "etrOverride": false
+    },
+    "hazardousLayerSettings": [],
+    "customlayers": null
+  },
+  "stormcenterDeploymentId": "8d857af1-f8e0-4bcb-8bff-4671300f6c55",
+  "messageBundleId": "x8smtD",
+  "updatedAt": 1796287894000,
+  "data": {
+    "interval_generation_data": "data/092938e2-87ca-46dd-bbf6-147bb72207be",
+    "cluster_interval_generation_data": "cluster-data/{qkh}/55935caa-7d50-44b8-829a-d9e82d052f99/092938e2-87ca-46dd-bbf6-147bb72207be",
+    "planned_outage_data": null,
+    "additional_map_layer_data": {}
+  },
+  "datastatic": {
+    "cf0824d9-bf18-4251-bf32-8e84a2109bb4": "regions/e7ec0cd8-c9d8-4fd1-b19b-404b8b406248"
+  }
+}
